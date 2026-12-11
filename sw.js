@@ -1,4 +1,4 @@
-const CACHE_NAME = 'affirmation-v2';
+const CACHE_NAME = 'affirmation-v3';
 const urlsToCache = [
   './',
   './index.html',

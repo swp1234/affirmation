@@ -1,4 +1,4 @@
-const CACHE_NAME = 'affirmation-v3-bridge225-pngld';
+const CACHE_NAME = 'affirmation-v4-bridge225-pngld';
 const urlsToCache = [
   './',
   './index.html',

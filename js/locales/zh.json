@@ -275,7 +275,7 @@
     "faq3Q": "我的打卡天数或收藏卡片会上传服务器吗？",
     "faq3A": "绝不。所有打卡日历、统计数据和收藏项完全保存在浏览器本地的localStorage中，无远程数据追踪。",
     "reviewDate": "学术与编辑审阅：2026年11月",
-    "reviewTeam": "DopaBrain 积极心理学系列"
+    "reviewTeam": "DopaBrain 编辑"
   },
   "nav": {
     "back": "DopaBrain 首页"

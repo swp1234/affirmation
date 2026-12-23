@@ -1,10 +1,11 @@
-const CACHE_NAME = 'affirmation-v4-bridge225-pngld-viral1';
+const CACHE_NAME = 'affirmation-v5-bridge225-pngld-viral1';
 const urlsToCache = [
   './',
   './index.html',
   './css/style.css',
   './js/app.js',
   './js/affirmations.js',
+  './js/affirmations/en.json',
   './js/i18n.js',
   './manifest.json',
   './icon-192.svg',

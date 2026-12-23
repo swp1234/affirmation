@@ -638,3 +638,29 @@ const categories = {
     color: '#9b59b6'
   }
 };
+
+// Korean is the source text; other languages replace it in place, in id order (js/affirmations/{lang}.json)
+const koreanAffirmations = affirmations.map(item => item.text);
+let affirmationRequest = 0;
+
+async function applyAffirmationLanguage(lang) {
+  const request = ++affirmationRequest;
+  let texts = koreanAffirmations;
+  if (lang !== 'ko') {
+    texts = null;
+    for (const code of [lang, 'en']) {
+      try {
+        const response = await fetch(`js/affirmations/${code}.json`);
+        if (response.ok) { texts = await response.json(); break; }
+      } catch (e) {}
+    }
+  }
+  if (!texts || request !== affirmationRequest) return;
+  affirmations.forEach((item, index) => { item.text = texts[index] || item.text; });
+}
+
+// Saved favorites and history keep the text of the day they were saved; show it in the current language
+function affirmationText(saved) {
+  const match = affirmations.find(item => item.id === saved.id);
+  return match ? match.text : saved.text;
+}

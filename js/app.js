@@ -65,6 +65,7 @@ if (document.readyState === 'loading') {
 async function syncAffirmationI18n() {
     try {
         await i18n.loadTranslations(i18n.getCurrentLanguage());
+        await applyAffirmationLanguage(i18n.getCurrentLanguage());
         i18n.updateUI();
         if (typeof app !== 'undefined' && app) {
             app.renderCard();
@@ -89,6 +90,7 @@ async function syncAffirmationI18n() {
         langOptions.forEach(opt => {
             opt.addEventListener('click', async () => {
                 await i18n.setLanguage(opt.getAttribute('data-lang'));
+                await applyAffirmationLanguage(i18n.getCurrentLanguage());
                 preserveLanguageLinks();
                 langOptions.forEach(o => o.classList.remove('active'));
                 opt.classList.add('active');
@@ -521,7 +523,7 @@ class AffirmationApp {
       textDiv.appendChild(emoji);
 
       const text = document.createTextNode(
-        item.text.substring(0, 50) + (item.text.length > 50 ? '...' : '')
+        affirmationText(item).substring(0, 50) + (affirmationText(item).length > 50 ? '...' : '')
       );
       textDiv.appendChild(text);
       div.appendChild(textDiv);
@@ -588,7 +590,7 @@ class AffirmationApp {
       emoji.textContent = categoryInfo.emoji;
       textDiv.appendChild(emoji);
 
-      const text = document.createTextNode(fav.text);
+      const text = document.createTextNode(affirmationText(fav));
       textDiv.appendChild(text);
       div.appendChild(textDiv);
 
